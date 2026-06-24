@@ -1,6 +1,8 @@
+import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from config import PORT
 from schemas import RoastRequest, RoastResponse, ToggleCloudRequest, LLMStatusResponse
 from services.llm_router import get_roast_response_routed
 from llm_config import is_cloud_enabled, set_cloud_enabled, get_active_provider
@@ -75,3 +77,7 @@ def llm_toggle(request: ToggleCloudRequest):
         cloud_enabled=is_cloud_enabled(),
         active_provider=get_active_provider()
     )
+
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="0.0.0.0", port=PORT, reload=True)
