@@ -1,9 +1,10 @@
+import os
 import requests
 from prompts import ROAST_MASTER_SYSTEM_PROMPT
 
 # Ollama runs at this address by default
 OLLAMA_BASE_URL = "http://localhost:11434"
-OLLAMA_MODEL = "phi3:mini"
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3:mini")
 
 # Local model can be slow on CPU, especially on the first request after
 # the model gets loaded into memory (cold start), so timeout is kept generous
